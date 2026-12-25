@@ -270,6 +270,34 @@ internal class Program
 
     static void Main(string[] args)
     {
+        #region Requirement 5
+        // 5. In Main Build a Console Application that performs the following: Create a
+        // DeliveryCenter. Read the center name from the user. Create one StandardShipment. Create
+        // one ExpressShipment. Create one InternationalShipment. Read all shipment data from the
+        // user. Add the shipments to the delivery center. Print all shipments. Search for a
+        // shipment using the existing tracking code indexer. Remove one shipment using its tracking
+        // code. Print the remaining shipments. Expected Output (Example)
+        {
+                var center = new DeliveryCenter("Alexandria Center");
+        
+                center.AddShipment(new StandardShipment("TRK-001", "Books", 2.5m, 30m, new DeliveryAddress("Alexandria", "Corniche", 12)));
+                center.AddShipment(new ExpressShipment("TRK-002", "Laptop", 1.2m, 45m, new DeliveryAddress("Cairo", "Nasr City", 8), 25m));
+                center.AddShipment(new InternationalShipment("TRK-003", "Spare parts", 4m, 60m, new DeliveryAddress("Dubai", "Sheikh Zayed Rd", 5), "UAE", 120m));
+        
+                Console.WriteLine("All shipments:");
+                center.PrintAllShipments();
+        
+                Console.WriteLine("\nLookup by tracking code indexer:");
+                center["TRK-002"].PrintShipment();
+        
+                Console.WriteLine("\nRemoving TRK-002...");
+                Console.WriteLine(center.RemoveShipment("TRK-002") ? "Removed." : "Not found.");
+                Console.WriteLine("\nRemaining shipments:");
+                center.PrintAllShipments();
+            
+        }
+        #endregion
+
 
     }
 }
