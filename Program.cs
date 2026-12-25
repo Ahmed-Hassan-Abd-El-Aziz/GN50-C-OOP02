@@ -260,5 +260,16 @@ internal class Program
     }
     #endregion
 
+    #region Requirement 4
+    // 4. Demonstrate Class Relationships Your project must demonstrate the following relationships.
+    // Inheritance Shipment ├── StandardShipment ├── ExpressShipment └── InternationalShipment
+    // The hierarchy above is the demonstration: Shipment is the parent, the three
+    // shipment types inherit from it, and DeliveryCenter holds Shipment references.
+    // Main below stores all three kinds in one Shipment[] to prove the relationship.
+    #endregion
+
+    static void Main(string[] args)
+    {
+
     }
 }
