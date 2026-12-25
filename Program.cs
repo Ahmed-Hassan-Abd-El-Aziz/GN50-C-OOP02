@@ -183,5 +183,82 @@ internal class Program
 
     #endregion
 
+    #region Requirement 3
+    // 3. DeliveryCenter Class Extend your DeliveryCenter class. The class should contain: Member
+    // Type CenterName string Shipments Shipment[] Requirements: The center can store up to 20
+    // shipments. The Shipment array must be private. Keep the indexers from Assignment 01. Keep the
+    // AddShipment() method from Assignment 01. Add the following methods: RemoveShipment Searches
+    // for a shipment using its tracking code. If found: Remove the shipment. Return true.
+    // Otherwise: Return false. PrintAllShipments void PrintAllShipments() Print all stored
+    // shipments.
+    public class DeliveryCenter
+    {
+        private const int Capacity = 20;
+        private readonly Shipment[] _shipments = new Shipment[Capacity];
+        private int _count;
+    
+        public DeliveryCenter(string centerName) => CenterName = centerName;
+    
+        public string CenterName { get; set; }
+    
+        public int Count => _count;
+    
+        public Shipment this[int index]
+        {
+            get
+            {
+                if (index < 0 || index >= _count)
+                    throw new IndexOutOfRangeException($"No shipment at index {index}.");
+                return _shipments[index];
+            }
+        }
+    
+        public Shipment this[string trackingCode]
+        {
+            get
+            {
+                int index = IndexOf(trackingCode);
+                if (index < 0)
+                    throw new KeyNotFoundException($"No shipment with tracking code {trackingCode}.");
+                return _shipments[index];
+            }
+        }
+    
+        public bool AddShipment(Shipment shipment)
+        {
+            if (_count >= Capacity)
+                return false;
+            _shipments[_count++] = shipment;
+            return true;
+        }
+    
+        public bool RemoveShipment(string trackingCode)
+        {
+            int index = IndexOf(trackingCode);
+            if (index < 0)
+                return false;
+            for (int i = index; i < _count - 1; i++)
+                _shipments[i] = _shipments[i + 1];
+            _shipments[--_count] = null!;
+            return true;
+        }
+    
+        public void PrintAllShipments()
+        {
+            Console.WriteLine($"Center: {CenterName} ({_count} shipment(s))");
+            for (int i = 0; i < _count; i++)
+                _shipments[i].PrintShipment();
+        }
+    
+        private int IndexOf(string trackingCode)
+        {
+            for (int i = 0; i < _count; i++)
+                if (_shipments[i].TrackingCode == trackingCode)
+                    return i;
+            return -1;
+        }
+    }
+    #endregion
+
     }
 }
