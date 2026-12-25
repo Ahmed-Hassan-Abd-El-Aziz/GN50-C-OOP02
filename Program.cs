@@ -97,5 +97,91 @@ internal class Program
     }
     #endregion
 
+    #region Requirement 2
+    // 2. Create Three Shipment Types StandardShipment Create a class named StandardShipment that
+    // inherits from Shipment. This class does not contain any additional properties. Create a
+    // constructor that initializes all inherited members using constructor chaining.
+    // ExpressShipment Create a class named ExpressShipment that inherits from Shipment. Add the
+    // following property: Property Type ExtraFee decimal Requirements: ExtraFee must be greater
+    // than or equal to 0. Override the EstimatedCost property to include the extra fee. Formula:
+    // DeliveryFee + (Weight × 5) + ExtraFee Create a constructor that initializes all inherited
+    // members and ExtraFee. InternationalShipment Create a class named InternationalShipment that
+    // inherits from Shipment. Add the following properties: Property Type DestinationCountry string
+    // CustomsFee decimal Requirements: DestinationCountry cannot be null, empty, or whitespace.
+    // CustomsFee must be greater than or equal to 0. Override the EstimatedCost property to include
+    // the customs fee. Formula: DeliveryFee + (Weight × 5) + CustomsFee Create a constructor that
+    // initializes all inherited members and the new properties.
+    public class StandardShipment : Shipment
+    {
+        public StandardShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+        }
+    }
+
+    public class ExpressShipment : Shipment
+    {
+        private decimal _extraFee;
+    
+        public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+            ExtraFee = extraFee;
+        }
+    
+        public decimal ExtraFee
+        {
+            get => _extraFee;
+            set
+            {
+                if (value < 0)
+                    throw new ArgumentException("Extra fee cannot be negative.");
+                _extraFee = value;
+            }
+        }
+    
+        public override decimal EstimatedCost => base.EstimatedCost + ExtraFee;
+    }
+
+    public class InternationalShipment : Shipment
+    {
+        private string _destinationCountry = string.Empty;
+        private decimal _customsFee;
+    
+        public InternationalShipment(string trackingCode, string description, decimal weight, decimal deliveryFee,
+            DeliveryAddress destination, string destinationCountry, decimal customsFee)
+            : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+            DestinationCountry = destinationCountry;
+            CustomsFee = customsFee;
+        }
+    
+        public string DestinationCountry
+        {
+            get => _destinationCountry;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new ArgumentException("Destination country cannot be empty.");
+                _destinationCountry = value;
+            }
+        }
+    
+        public decimal CustomsFee
+        {
+            get => _customsFee;
+            set
+            {
+                if (value < 0)
+                    throw new ArgumentException("Customs fee cannot be negative.");
+                _customsFee = value;
+            }
+        }
+    
+        public override decimal EstimatedCost => base.EstimatedCost + CustomsFee;
+    }
+
+    #endregion
+
     }
 }
