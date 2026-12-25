@@ -1,5 +1,13 @@
 # GN50-C#OOP02
 
+## Source
+
+OOP Assignment 02
+
+## What this assignment covers
+
+Shipment and DeliveryCenter become classes, DeliveryAddress stays a struct. Adds StandardShipment, ExpressShipment and InternationalShipment with constructor chaining, their own EstimatedCost formulas, and DeliveryCenter.RemoveShipment and PrintAllShipments.
+
 **The answers are on the `Assignment` branch.** `main` holds the project scaffolding only;
 the pull request from `Assignment` into `Dev` is where the review happens.
 
